@@ -134,7 +134,7 @@ Service `backend`, port `http`, path `/actuator/prometheus`. Each backend replic
 (a static `backend:8080` target would hit a random pod on every scrape and break `rate()`).
 
 Target status: Prometheus → Status → Targets → `food-ordering-backend` shows both backend pods **UP**
-([screenshot](screenshots/prometheus-targets.png), [evidence/q2-prometheus-targets.txt](evidence/q2-prometheus-targets.txt)).
+([screenshot](screenshots/prometheus-targets.jpg), [evidence/q2-prometheus-targets.txt](evidence/q2-prometheus-targets.txt)).
 
 ## 4. PromQL queries
 
@@ -145,7 +145,7 @@ Target status: Prometheus → Status → Targets → `food-ordering-backend` sho
 | 3 | `sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))` | Server-error (HTTP 5xx) responses per second. Empty result = no 5xx in the window (dashboard adds `or vector(0)` to draw 0). |
 
 Results: [evidence/q2-promql-results.txt](evidence/q2-promql-results.txt) and screenshots
-`screenshots/promql-1-request-rate.png`, `promql-2-p95-latency.png`, `promql-3-5xx-rate.png`.
+[promql-1](screenshots/promql-1-request-rate.jpg), [promql-2](screenshots/promql-2-p95-latency.jpg), [promql-3](screenshots/promql-3-5xx-rate.jpg).
 
 ## 5. Grafana dashboard — "Food Ordering Application Performance"
 
@@ -179,7 +179,7 @@ File: [monitoring/grafana-alert-rule.yaml](monitoring/grafana-alert-rule.yaml) (
   A 1m window is used so the alert reacts within a few minutes.
 - **Demonstration:** `scripts/load-test.sh` first sends normal traffic (alert stays Normal), then ~1.5s calls to
   `/api/simulate?delayMs=1500` → p95 ≈ 1.5s → state **Pending** → after 2 minutes **Firing**
-  ([screenshots/alert-firing.png](screenshots/alert-firing.png), [evidence/q2-alert-state.txt](evidence/q2-alert-state.txt)).
+  ([screenshots/alert-firing.jpg](screenshots/alert-firing.jpg), [evidence/q2-alert-state.txt](evidence/q2-alert-state.txt)).
   No email contact point is needed.
 
 ```bash
@@ -190,11 +190,13 @@ scripts/load-test.sh http://localhost
 
 | File | Shows |
 |---|---|
-| `screenshots/app-ui.png` | Frontend with menu and a placed demo order |
-| `screenshots/prometheus-targets.png` | Backend scrape targets UP |
-| `screenshots/promql-*.png` | The three PromQL queries with results |
-| `screenshots/grafana-dashboard.png` | All four dashboard panels with data |
-| `screenshots/alert-rule.png`, `alert-firing.png` | Alert rule configuration and its evaluation state |
+| `screenshots/app-ui.jpg` | Frontend with menu and a placed demo order |
+| `screenshots/prometheus-targets.jpg` | Backend scrape targets UP |
+| `screenshots/promql-*.jpg` | The three PromQL queries with results |
+| `screenshots/grafana-dashboard.jpg` | All four dashboard panels with data |
+| `screenshots/prometheus-targets.jpg` | (also) kube-controller-manager shows DOWN: normal on kind, not part of this task |
+| `screenshots/alert-rule.jpg` | Alert rule: query, 30s evaluation interval, 2m pending period, state **Firing** |
+| `screenshots/alert-firing.jpg` | Alert history: Normal (NoData) → Pending → Alerting (Firing) |
 
 ## Cleanup
 
