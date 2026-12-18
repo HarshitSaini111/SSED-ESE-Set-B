@@ -191,6 +191,11 @@ scripts/load-test.sh http://localhost
 | File | Shows |
 |---|---|
 | `screenshots/app-ui.jpg` | Frontend with menu and a placed demo order |
+| `screenshots/docker-images.png` | `docker images` and `imagetools inspect`: both images multi-arch (amd64 + arm64) |
+| `screenshots/dockerhub-backend.jpg`, `dockerhub-frontend.jpg` | Docker Hub repositories with tags `1.0.0` and `latest` |
+| `screenshots/kubectl-get-all.png` | `kubectl get nodes` / `kubectl get all -n food-ordering`: Pods Running/Ready, Services, Deployments |
+| `screenshots/kubectl-pvc-ingress-config.png` | PVC Bound, Ingress, ConfigMap, Secret, monitoring Pods |
+| `screenshots/kubectl-backend-resources-probes.png` | Backend requests/limits, `/health` probes, MySQL Service DNS |
 | `screenshots/prometheus-targets.jpg` | Backend scrape targets UP |
 | `screenshots/promql-*.jpg` | The three PromQL queries with results |
 | `screenshots/grafana-dashboard.jpg` | All four dashboard panels with data |
